@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Continent All Stars — Contacto</title>
+  <meta name="description" content="Continent All Stars — Contacto rápido por WhatsApp o correo" />
+  <style>
+    :root{
+      --ocre:#c48b2a;
+      --blanco:#ffffff;
+      --muted:rgba(255,255,255,0.9);
+      font-family: system-ui, Arial, sans-serif;
+    }
+    html,body{height:100%;margin:0}
+    body{
+      background: url('background.jpg') center/cover no-repeat fixed;
+      color:var(--blanco);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .card{
+      width:100%;
+      max-width:760px;
+      background: rgba(0,0,0,0.55);
+      border-radius:20px;
+      padding:2.25rem;
+      text-align:center;
+      box-shadow: 0 8px 40px rgba(2,6,23,0.7);
+    }
+    img.logo{
+      height:72px;
+      object-fit:contain;
+      margin-bottom:1rem;
+    }
+    h1{margin:0 0 .5rem;font-weight:700;letter-spacing:1px;font-size:1.2rem;text-transform:uppercase;}
+    p.lead{margin:0 0 1.5rem;color:var(--muted);font-size:0.98rem;}
+    .btn{display:inline-block;padding:.9rem 1.2rem;border-radius:12px;background:var(--ocre);color:#07202a;border:none;font-weight:700;cursor:pointer;}
+    .modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.75);z-index:60}
+    .modal{background:rgba(0,0,0,0.85);width:90%;max-width:420px;padding:1.2rem;border-radius:14px;text-align:center;}
+    .option{display:block;padding:.8rem 1rem;margin:.5rem 0;border-radius:10px;background:rgba(255,255,255,0.08);color:var(--blanco);text-decoration:none;font-weight:600;}
+    .close{margin-top:.8rem;padding:.8rem;width:100%;border-radius:10px;border:none;background:#333;color:var(--blanco);cursor:pointer;}
+    @media (max-width:480px){
+      body{padding:1rem}
+      .card{padding:1.4rem;border-radius:14px}
+      img.logo{height:60px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="main-title">
+    <img class="logo" src="logo.png" alt="Continent All Stars — Logo">
+    <h1 id="main-title">Representamos sueños, creamos historias</h1>
+    <p class="lead">Espectáculos corporativos de élite — shows personalizados, fuego, acrobacia y performance.</p>
+    <button id="contactBtn" class="btn" aria-haspopup="dialog" aria-controls="contactModal" aria-expanded="false">Contáctanos</button>
+  </div>
+
+  <div id="backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal" id="contactModal">
+      <h3 id="contactModalTitle">¿Cómo prefieres contactarnos?</h3>
+      <a class="option" href="https://wa.me/34674052460" target="_blank" rel="noopener">📱 WhatsApp</a>
+      <a class="option" href="mailto:admin@continentallstar.com">✉️ Correo</a>
+      <button id="closeModal" class="close">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('contactBtn');
+    const backdrop = document.getElementById('backdrop');
+    const close = document.getElementById('closeModal');
+    btn.addEventListener('click', () => {
+      backdrop.style.display = 'flex';
+      btn.setAttribute('aria-expanded','true');
+      const first = backdrop.querySelector('.option');
+      if(first) setTimeout(()=> first.focus(), 80);
+    });
+    close && close.addEventListener('click', () => {
+      backdrop.style.display = 'none';
+      btn.setAttribute('aria-expanded','false');
+      btn.focus();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.style.display === 'flex') {
+        backdrop.style.display = 'none';
+        btn.setAttribute('aria-expanded','false');
+        btn.focus();
+      }
+    });
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) {
+        backdrop.style.display = 'none';
+        btn.setAttribute('aria-expanded','false');
+        btn.focus();
+      }
+    });
+  </script>
+</body>
+</html>
